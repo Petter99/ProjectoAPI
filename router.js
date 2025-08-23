@@ -1,11 +1,13 @@
 import express from 'express';
-import * as booksController from './controllers/bookController.js';
+import * as taskController from './controllers/taskController.js';
 
 const router = express.Router();
 
-router.get("/books", booksController.getAll);
-router.post("/insertbook", booksController.create);
-router.delete("/deletebook/:id", booksController.deleteById);
-router.put("/updatebook/:id", booksController.updateById);
+router.get("/tasks", taskController.getAll);
+router.post("/insert-task", taskController.create);
+router.delete("/delete-task/:id", taskController.deleteById);
+router.put("/update-task/:id", taskController.updateById);
+router.get("/get-task/:id", taskController.getbyId);
+router.get("/completed-tasks", taskController.encontrarTareasCompletadas);
 
 export default router;
