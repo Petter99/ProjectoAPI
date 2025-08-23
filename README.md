@@ -1,68 +1,173 @@
-# ProjectoAPI
+# 📝 API de Tareas (Task API)
 
-## Descripción
-API RESTful para la gestión de libros y tareas. Desarrollada con Node.js y Express. Permite realizar operaciones CRUD sobre libros y tareas almacenados en memoria.
+Este proyecto es una API REST construida con **Node.js + Express** para la gestión de tareas.  
+Permite crear, listar, actualizar, eliminar y filtrar tareas completadas.
 
-## Instalación
-1. Clona el repositorio
-2. Instala las dependencias:
+---
+
+## 🚀 Instalación
+
+1. Clonar el repositorio:
+   ```bash
+   git clone <url-del-repositorio>
+   cd <nombre-del-proyecto>
+   ```
+
+2. Instalar dependencias:
    ```bash
    npm install
    ```
-3. Inicia el servidor:
+
+3. Ejecutar el servidor:
    ```bash
-   node app.js
+   npm start
    ```
+   El servidor correrá por defecto en:  
+   **http://localhost:3000**
 
-## Endpoints
+---
 
-### Libros
-- `GET /books` — Obtiene todos los libros
-- `POST /insertbook` — Inserta un nuevo libro
-- `DELETE /deletebook/:id` — Elimina un libro por ID
-- `PUT /updatebook/:id` — Actualiza un libro por ID
-
-#### Ejemplo de JSON para crear/actualizar libro
-```json
-{
-  "title": "Cien años de soledad",
-  "author": "Gabriel García Márquez",
-  "year": 1967
-}
+## 📂 Estructura del proyecto
+```
+├── controllers/
+│   └── taskController.js   # Lógica de las rutas (CRUD de tareas)
+├── routes.js               # Definición de rutas
+├── database.js             # Almacenamiento en memoria (array de tareas)
+├── server.js               # Punto de entrada de la app
 ```
 
-### Tareas
-- `GET /tasks` — Obtiene todas las tareas
-- `POST /tasks` — Crea una nueva tarea
-- `DELETE /tasks/:id` — Elimina una tarea por ID
-- `PUT /tasks/:id` — Actualiza una tarea por ID
-- `GET /tasks/:id` — Obtiene una tarea por ID
+---
 
-#### Ejemplo de JSON para crear/actualizar tarea
+## 📌 Endpoints disponibles
+
+### 🔹 Obtener todas las tareas
+**GET** `/tasks`
+
+**Respuesta:**
+```json
+[
+  {
+    "id": "uuid",
+    "title": "Hacer la compra",
+    "state": "pendiente"
+  }
+]
+```
+
+---
+
+### 🔹 Crear una nueva tarea
+**POST** `/insert-task`
+
+**Body requerido:**
 ```json
 {
-  "title": "Estudiar Node.js",
+  "title": "Estudiar Express",
   "state": "pendiente"
 }
 ```
 
-## Estructura del proyecto
-```
-ProjectoAPI/
-├── app.js
-├── database.js
-├── package.json
-├── router.js
-├── controllers/
-│   ├── bookController.js
-│   └── taskController.js
-└── README.md
+**Respuesta:**
+```json
+{
+  "message": "Tarea creada correctamente",
+  "nuevaTarea": {
+    "id": "uuid",
+    "title": "Estudiar Express",
+    "state": "pendiente"
+  }
+}
 ```
 
-## Notas
-- Los datos se almacenan en memoria (no persistentes).
-- Para desarrollo y pruebas locales.
-- Puedes modificar los controladores para agregar validaciones o lógica adicional.
+---
 
-## Autor
-Petter99
+### 🔹 Obtener una tarea por ID
+**GET** `/get-task/:id`
+
+**Ejemplo:**  
+`/get-task/1234`
+
+**Respuesta:**
+```json
+{
+  "tarea": {
+    "id": "1234",
+    "title": "Estudiar Express",
+    "state": "pendiente"
+  }
+}
+```
+
+---
+
+### 🔹 Actualizar una tarea por ID
+**PUT** `/update-task/:id`
+
+**Body permitido:**
+```json
+{
+  "title": "Estudiar Node.js",
+  "state": "completada"
+}
+```
+
+**Respuesta:**
+```json
+{
+  "message": "Tarea actualizada correctamente",
+  "updatedTask": {
+    "id": "1234",
+    "title": "Estudiar Node.js",
+    "state": "completada"
+  }
+}
+```
+
+---
+
+### 🔹 Eliminar una tarea por ID
+**DELETE** `/delete-task/:id`
+
+**Respuesta:**
+```json
+{
+  "message": "Tarea eliminada correctamente",
+  "deletedTask": {
+    "id": "1234",
+    "title": "Estudiar Express",
+    "state": "pendiente"
+  }
+}
+```
+
+---
+
+### 🔹 Listar tareas completadas
+**GET** `/completed-tasks`
+
+**Respuesta:**
+```json
+{
+  "tareasCompletadas": [
+    {
+      "id": "5678",
+      "title": "Hacer ejercicio",
+      "state": "completada"
+    }
+  ]
+}
+```
+
+---
+
+## 🛠 Tecnologías utilizadas
+- [Node.js](https://nodejs.org/)
+- [Express](https://expressjs.com/)
+- [UUID](https://www.npmjs.com/package/uuid)
+
+---
+
+
+---
+
+👨‍💻 Autor: Pedro Canil, Raquel Reyes, Obed Tuiz
